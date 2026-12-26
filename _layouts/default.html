@@ -10,46 +10,56 @@
 
   <meta name="description" content="{{ page.description | default: site.description }}">
 
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <style>*{box-sizing:border-box}body{--bg:#111113;--ink:#eee8de;--sub:#aaa69f;--line:#ffffff21;--vio:#b6a8e0;background:var(--bg);color:var(--ink);font:18px Georgia,"Songti SC","Noto Serif CJK SC",serif;margin:auto;width:min(1000px,88%)}body.light{--bg:#f6f2e9;--ink:#282527;--sub:#69655e;--line:#28252730;--vio:#644987}a,button{color:inherit;text-decoration:none;transition:color .2s}button{cursor:pointer;background:none;border:none;font-size:23px;padding:1px}nav,footer,.row,.between,.brand{display:flex;align-items:center;justify-content:space-between}nav,footer{height:86px;gap:30px;color:var(--sub);font:13px Arial;letter-spacing:1px}nav{border-bottom:1px solid var(--line)}.brand{margin-right:auto;gap:12px;font:bold 18px Georgia;letter-spacing:4px;color:var(--ink)}nav a.active{color:var(--ink);text-decoration:underline;text-underline-offset:9px;text-decoration-color:var(--vio)}a:hover,button:hover,.row:hover b{color:var(--vio)}.hero{display:flex;position:relative;text-align:center;padding:45px 0 48px;background:radial-gradient(ellipse at 78% 36%,#8475d614,transparent 48%)}.hero:before{content:'';position:absolute;top:91px;left:0;right:0;border-top:1px solid var(--line)}.phase{flex:1;position:relative;font-size:clamp(27px,4vw,42px)}canvas{display:block;margin:0 auto 12px;width:92px;height:92px}.phase:last-child{color:var(--vio)}small,.tag,time,.label,.about-kicker{font:11px/1.5 Arial;letter-spacing:2px;text-transform:uppercase;color:var(--sub)}small{display:block;letter-spacing:1px;text-transform:none;margin-top:11px;font-size:12px}.label{padding:14px 0;border-bottom:1px solid var(--line)}.label i{font:italic 16px Georgia;letter-spacing:.3px;text-transform:none}.row{border-bottom:1px solid var(--line);min-height:84px;gap:12px}.row b{font-weight:400;font-size:24px;flex:1;transition:transform .25s}.row:hover b{transform:translateX(5px)}time{width:147px;letter-spacing:1.2px;font-size:12px}.tag{font-size:10px}.arrow{margin-left:22px;color:var(--sub)}article{max-width:696px;margin:70px auto;font-size:19px;line-height:2;letter-spacing:.03em;overflow-wrap:anywhere}h1{font-size:clamp(32px,5vw,50px);line-height:1.4;font-weight:400;margin:18px 0 36px}article p{margin:1.5em 0}article .between{border-top:1px solid var(--line);padding-top:25px;font-size:15px;gap:18px}article .between a:last-child{text-align:right}.end{text-align:center;color:var(--vio);margin:44px 0}footer{font-size:11px}footer i{font:italic 15px Georgia}main{min-height:65vh}
+@media(max-width:680px){body{width:91%}nav{height:70px;font-size:12px;gap:12px;letter-spacing:0}.brand{font-size:14px;letter-spacing:2px;gap:4px}.brand svg{width:22px}.hero{padding:30px 0}.hero:before{top:61px}canvas{width:62px;height:62px}small{font-size:10px;letter-spacing:0;max-width:95px;margin:8px auto}.row{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;padding:16px 0}.row b{grid-row:2;grid-column:1/3;font-size:20px}time{width:auto;font-size:10px}.arrow{grid-column:3;grid-row:1/3;margin:0}.tag{font-size:9px}article{font-size:17px;margin:40px auto}footer i{font-size:12px}}
+
+article img{max-width:100%;height:auto}pre{overflow:auto}article p a{text-decoration:underline}canvas{position:relative}body{padding:0} @media(max-width:390px){nav{gap:8px;font-size:11px}.brand{letter-spacing:1px;font-size:12px}}
+</style>
 </head>
 
 <body>
+<script>try{if(localStorage.cerberusTheme==='light')document.body.classList.add('light')}catch{}</script>
+<nav><a href="/" class=brand><svg width="32" height="38" viewBox="0 0 32 38" fill="none" stroke="currentColor"><path d="M2 11L16 2 30 11V26L16 36 2 26Z M9 13V25 M16 8V30 M23 13V25" /><path stroke-width="2" d="M9 15V23M16 11V27M23 15V23"/></svg>CERBERUS</a><a href="/">Journal</a><a href="/archive/">Archive</a><a href="/about/">About</a><button aria-label="切换深浅色" title="切换深浅色">☼</button></nav>
+<main>{% if page.url == '/' %}
+<div class="hero">
+<div class="phase"><canvas width="240" height="240" aria-hidden="true"></canvas>Past<small>Memory · History · Experience</small></div>
+<div class="phase"><canvas width="240" height="240" aria-hidden="true"></canvas>Present<small>Observation · Decision · Life</small></div>
+<div class="phase"><canvas width="240" height="240" aria-hidden="true"></canvas>Future<small>Possibility · Change · Becoming</small></div>
+</div>
+<div class="label between">Journal　/　{% if site.posts.size < 10 %}0{% endif %}{{ site.posts.size }}<i>Notes across time.</i></div>
+<div>
+{% for post in site.posts %}
+<a class="row" href="{{ post.url | relative_url }}"><time>{{ post.date | date: "%d %b %Y" }}</time><b>{{ post.title | escape }}</b><span class="tag">{{ post.category | default: "Notes" }}</span><span class="arrow">↗</span></a>
 
-  <header class="site-header">
-    <div class="header-inner">
+{% endfor %}
+</div>
+{% elsif page.url == '/archive/' %}
+<h1>Archive</h1>
+{% for post in site.posts %}
+{% assign month = post.date | date: "%B %Y" %}
+{% if month != previous_month %}<div class="label">{{ month }}</div>{% endif %}
+{% assign previous_month = month %}
+<a class="row" href="{{ post.url | relative_url }}"><time>{{ post.date | date: "%d %b %Y" }}</time><b>{{ post.title | escape }}</b><span class="tag">{{ post.category | default: "Notes" }}</span><span class="arrow">↗</span></a>
 
-      <a class="site-title" href="{{ '/' | relative_url }}">
-        CERBERUS
-      </a>
+{% endfor %}
+{% else %}{{ content }}{% endif %}</main>
+<footer><span>CERBERUS</span><i>Past · Present · Future</i>© {{ site.time | date: '%Y' }}</footer>
+<script>
+function moon(c,i){
+let ctx=c.getContext('2d'),seed=38,rand=()=>((seed=seed*16807%2147483647)/2147483647),a=[-1.98,0.18,1.98][i],light=document.body.classList.contains('light')
+ctx.setTransform(1,0,0,1,120,120);ctx.clearRect(-120,-120,240,240)
+for(let y=-85;y<=85;y++)for(let x=-85;x<=85;x++){
+let r=(x*x+y*y)/7225;if(r>1)continue
+let z=Math.sqrt(1-r),n=Math.max(0,z*Math.cos(a)+x/85*Math.sin(a)),dust=rand()*0.21+0.055*Math.sin(x*.15+Math.sin(y*.19)*2)+0.04*Math.cos(y*.23+x*.13),v=(.48+.52*Math.sqrt(n))*(1-dust)*(n>0?1:.14)
+ctx.fillStyle='rgb('+[i==2?198:252,i==2?178:239,i==2?255:215].map(k=>Math.floor(k*v+12)).join(',')+')';ctx.fillRect(x,y,1,1)}
+ctx.strokeStyle=light?'#625c5188':'#ede4d856';ctx.beginPath();ctx.arc(0,0,103,0,7);ctx.stroke();for(let k=0;k<48;k++){ctx.rotate(Math.PI/24);ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(0,107,1,k%4?3:8)}}
 
-     <nav class="site-nav">
-       <a href="{{ '/' | relative_url }}">Journal</a>
-      <a href="{{ '/archive/' | relative_url }}">Archive</a>
-      <a href="{{ '/about/' | relative_url }}">About</a>
-     </nav>
-
-    </div>
-  </header>
-
-  <main class="site-main">
-    {{ content }}
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-
-      <span class="footer-name">CERBERUS</span>
-
-      <span class="footer-motto">
-        Past · Present · Future
-      </span>
-
-      <span class="footer-year">
-        © {{ site.time | date: "%Y" }}
-      </span>
-
-    </div>
-  </footer>
-
-</body>
-</html>
+const toggle=document.querySelector('nav button')
+function paint(){
+ toggle.textContent=document.body.classList.contains('light')?'☾':'☼'
+ document.querySelectorAll('.phase canvas').forEach(moon)
+}
+toggle.onclick=()=>{const light=document.body.classList.toggle('light');try{localStorage.cerberusTheme=light?'light':'dark'}catch{} paint()}
+document.querySelectorAll('nav a:not(.brand)').forEach(a=>a.classList.toggle('active',a.pathname===location.pathname || (a.pathname==='/' && !!document.querySelector('.post'))))
+paint()
+</script></body></html>
